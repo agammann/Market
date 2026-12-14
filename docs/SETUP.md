@@ -1,5 +1,7 @@
 # Setup walkthrough
 
+For a first look from the current checkout, open [catalog.html](catalog.html) directly in a browser. Expand any fictional listing to see details. No setup or payment is required.
+
 Market is a reference application. There is no hosted demo, included operator address, default account, payment service or wallet. The two paths below serve different purposes: local development lets you inspect the software; the optional Docker path starts your own Tor service. Nothing in CI deploys it.
 
 Version 1.0.4 is an unpublished source candidate for the Node 26 support already on main. Version 1.0.3 is the available release.

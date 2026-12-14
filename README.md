@@ -4,6 +4,10 @@ Market is a reference implementation of a marketplace for multiple sellers of ph
 
 **There is no hosted demo or running service associated with this repository.** The screenshots are development previews. Cloning or browsing the repository does not start hosting anything.
 
+## Browse offline without payment
+
+In this checkout, double-click [docs/catalog.html](docs/catalog.html) to open it in a browser. Expand **Tidepool Atlas** to check the download format, then compare it with the printed zine. Close the tab to finish. The fictional catalog runs entirely from one file, with no install, server, account, wallet, orders or payments.
+
 ![Market catalog preview](design/catalog-rendered.png)
 
 ## How it works
