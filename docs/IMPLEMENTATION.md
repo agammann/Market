@@ -61,7 +61,7 @@ For a change, preserve existing tests that exercise meaningful behavior, add cov
 
 ## V1 source release
 
-The supported delivery is source, with an optional Docker Linux Tor deployment. The published 1.0.3 archive supports Node 24.19.0+ within Node 24 and uses Node 24 in Docker. The current checkout and a future release built from it also support Node 26.13.1+ within Node 26 and use Node 26 in Docker. Install pnpm 11.25.0 for local builds. Python 3.12 or newer and Git are needed only to build and check release archives. The Dockerfiles pin their base images; Tor packages are installed from Debian's repository at build time, so an image rebuild can incorporate package updates. Record image IDs when operating and restoring an installation.
+The supported delivery is source, with an optional Docker Linux Tor deployment. The published 1.0.3 archive supports Node 24.19.0+ within Node 24 and uses Node 24 in Docker. Versions 1.0.4 and 1.0.5 also support Node 26.13.1+ within Node 26 and use Node 26 in Docker. Install pnpm 11.25.0 for local builds. Python 3.12 or newer and Git are needed only to build and check release archives. The Dockerfiles pin their base images. Tor packages are installed from Debian's repository at build time, so an image rebuild can incorporate package updates. Record image IDs when operating and restoring an installation.
 
 After committing reviewed changes and passing the checks, build a new release directory:
 
@@ -71,7 +71,7 @@ python scripts/check-release.py dist-release --source .
 python scripts/verify-source-consumer.py dist-release
 ```
 
-The builder requires a clean Git working tree and a fresh destination. It archives exactly the committed files with a source commit, tree, per-file hashes and modes; operator data, dependencies and built frontend output are excluded. The checker rejects duplicate paths, changed files, extra payloads and version mismatches. The consumer check installs the archive in a fresh temporary directory, runs the complete tests and builds the frontend. It requires the tested Node and pnpm versions.
+The builder requires a clean Git working tree and a fresh destination. It archives exactly the committed files with a source commit, tree, per-file hashes and modes. Operator data, dependencies and built frontend output are excluded. The checker rejects duplicate paths, changed files, extra payloads and version mismatches. For v1.0.5 and later, it also requires `docs/catalog.html`. The consumer check installs the archive in a fresh temporary directory, runs the complete tests and builds the frontend. It requires exactly Node 24.19.0 and pnpm 11.25.0.
 
 Pull requests run installation, tests, build, dependency audit, source packaging and fresh source consumers on Windows and Linux; a separate Linux job builds the production Docker images. CI creates no continuing hosted service and performs no chain transfers. The disposable regtest/fakechain procedure in [payment setup](PAYMENTS.md#controlled-integration-procedure) remains a separate integration check.
 

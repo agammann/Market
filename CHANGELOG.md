@@ -1,5 +1,10 @@
 # Changes
 
+## 1.0.5
+
+- Include both fictional demos from `main` in the source ZIP. Open `docs/catalog.html` offline or choose **Open offline demo** on the empty storefront after building and starting the app.
+- Reject source archives missing the offline catalog starting with v1.0.5.
+
 ## 1.0.4
 
 Published [v1.0.4](https://github.com/agammann/Market/releases/tag/v1.0.4) on November 20, 2026. The November 19 dependency audit reported zero advisories.

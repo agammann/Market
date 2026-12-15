@@ -6,11 +6,11 @@ Market is a reference implementation of a marketplace for multiple sellers of ph
 
 ## Browse offline without payment
 
-[Download the checkout ZIP with both demos](https://github.com/agammann/Market/archive/68dae810a760ca67b135f64d48281923253c72b9.zip). Extract it and double-click [docs/catalog.html](docs/catalog.html). Expand **Tidepool Atlas** to check the download format, then compare it with the printed zine. The fictional catalog runs from one file without installation, a server, an account or payment.
+The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes both fictional demos. You can also use the [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip). **The published [v1.0.4](https://github.com/agammann/Market/releases/tag/v1.0.4) ZIP from November 20, 2026 contains neither demo.**
 
-This snapshot of `main` (`68dae81`) and the November 20, 2026 release both report version 1.0.4. **The published v1.0.4 ZIP contains neither demo.**
+After extracting the ZIP, double-click [docs/catalog.html](docs/catalog.html). Expand **Tidepool Atlas** to check the download format, then expand **Harbor Sketches** to compare it with the printed zine. The catalog runs from one file without installation, a server, an account or payment.
 
-If you build the app from the checkout ZIP, a fresh installation starts with **0 listings**. Select **Open offline demo** above the filters on the empty storefront. Choose **Close demo** or press Escape to return. Browsing the read-only demo makes no requests and adds nothing to the marketplace.
+[Build and start the app](#explore-and-test-locally) to try the in-app demo. A fresh installation shows **0 listings**. Select **Open offline demo** above the filters. Choose **Close demo** or press Escape to return. Browsing the read-only demo makes no requests and adds nothing to the marketplace.
 
 ![Market catalog preview](design/catalog-rendered.png)
 
@@ -35,7 +35,7 @@ The application does not hold wallet keys, pool customer balances or provide esc
 
 ## Explore and test locally
 
-For the latest stable release, download `Market-1.0.4-source.zip` and `SHA256SUMS` from [v1.0.4](https://github.com/agammann/Market/releases/tag/v1.0.4). Compare the ZIP’s SHA-256 with its line in `SHA256SUMS` before extracting it. Open a terminal in `Market-1.0.4`. The included `RELEASE.json` records the source commit (`8df2065`), tree and file hashes. These checksums apply only to the release assets.
+Download `Market-1.0.5-source.zip` and `SHA256SUMS` from [v1.0.5](https://github.com/agammann/Market/releases/tag/v1.0.5). Compare the ZIP’s SHA-256 with its line in `SHA256SUMS` before extracting it. Open a terminal in `Market-1.0.5`. The included `RELEASE.json` records the source commit, tree and file hashes. Release checksums do not apply to checkout ZIPs.
 
 Both the release and checkout support Node 24.19.0 or later within Node 24 and Node 26.13.1 or later within Node 26. The Docker image uses Node 26. CI tests both supported majors on Linux and Windows. Local development requires pnpm 11.25.0. Docker users do not need Node or pnpm installed on the host. Node 25 and other majors are not supported.
 

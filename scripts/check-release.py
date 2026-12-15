@@ -20,6 +20,8 @@ def verify(destination, source=None):
     assert (destination/'SHA256SUMS').read_text() == ''.join(lines)
     names = [f['path'] for f in manifest['files']]
     assert 0<len(names)<1000 and len(names)==len(set(names))==len({n.casefold() for n in names}), 'Duplicate source path'
+    if tuple(map(int, version.split('.'))) >= (1, 0, 5):
+        assert 'docs/catalog.html' in names, 'Missing offline catalog docs/catalog.html'
     for name in names:
         assert '\\' not in name and not name.startswith('/') and '..' not in name.split('/')
         assert str(PurePosixPath(name))==name and ':' not in name and name!='RELEASE.json'
