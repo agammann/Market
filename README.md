@@ -6,9 +6,11 @@ Market is a reference implementation of a marketplace for multiple sellers of ph
 
 ## Browse offline without payment
 
-A fresh installation starts with **0 listings**. In a build from this checkout, select **Open offline demo** above the filters. Explore the fictional books and zines, then choose **Close demo** or press Escape. The read-only demo uses data bundled with the interface. Opening and browsing it makes no requests and adds nothing to the marketplace.
+[Download the checkout ZIP with both demos](https://github.com/agammann/Market/archive/68dae810a760ca67b135f64d48281923253c72b9.zip). Extract it and double-click [docs/catalog.html](docs/catalog.html). Expand **Tidepool Atlas** to check the download format, then compare it with the printed zine. The fictional catalog runs from one file without installation, a server, an account or payment.
 
-In this checkout, double-click [docs/catalog.html](docs/catalog.html) to open it in a browser. Expand **Tidepool Atlas** to check the download format, then compare it with the printed zine. Close the tab to finish. The fictional catalog runs entirely from one file, with no install, server, account, wallet, orders or payments.
+This snapshot of `main` (`68dae81`) and the November 20, 2026 release both report version 1.0.4. **The published v1.0.4 ZIP contains neither demo.**
+
+If you build the app from the checkout ZIP, a fresh installation starts with **0 listings**. Select **Open offline demo** above the filters on the empty storefront. Choose **Close demo** or press Escape to return. Browsing the read-only demo makes no requests and adds nothing to the marketplace.
 
 ![Market catalog preview](design/catalog-rendered.png)
 
@@ -33,11 +35,9 @@ The application does not hold wallet keys, pool customer balances or provide esc
 
 ## Explore and test locally
 
-The v1 source release is available under [Releases](https://github.com/agammann/Market/releases). Extract `Market-1.0.3-source.zip`, verify its SHA256 against `SHA256SUMS`, and open a terminal in the extracted `Market-1.0.3` folder. `RELEASE.json` records the source commit, tree and file hashes. The ZIP includes source and documentation; Docker or the commands below build the application for your machine.
+For the latest stable release, download `Market-1.0.4-source.zip` and `SHA256SUMS` from [v1.0.4](https://github.com/agammann/Market/releases/tag/v1.0.4). Compare the ZIP’s SHA-256 with its line in `SHA256SUMS` before extracting it. Open a terminal in `Market-1.0.4`. The included `RELEASE.json` records the source commit (`8df2065`), tree and file hashes. These checksums apply only to the release assets.
 
-The unpublished 1.0.4 source candidate packages the Node 26 support already on main. Version 1.0.3 is the available release.
-
-The published 1.0.3 archive supports Node 24.19.0 or later within Node 24 and uses Node 24 in its Docker image. The 1.0.4 candidate also supports Node 26.13.1 or later within Node 26 and uses Node 26 in its Docker image. CI tests both supported majors on Linux and Windows. Local development requires pnpm 11.25.0. Docker users do not need Node or pnpm installed on the host. Node 25 and other majors are not supported.
+Both the release and checkout support Node 24.19.0 or later within Node 24 and Node 26.13.1 or later within Node 26. The Docker image uses Node 26. CI tests both supported majors on Linux and Windows. Local development requires pnpm 11.25.0. Docker users do not need Node or pnpm installed on the host. Node 25 and other majors are not supported.
 
 ```powershell
 pnpm install --frozen-lockfile

@@ -1,16 +1,16 @@
 # Setup walkthrough
 
-For a first look from the current checkout, open [catalog.html](catalog.html) directly in a browser. Expand any fictional listing to see details. No setup or payment is required.
+[Download the checkout ZIP with both demos](https://github.com/agammann/Market/archive/68dae810a760ca67b135f64d48281923253c72b9.zip). Extract it and open [docs/catalog.html](catalog.html) directly in a browser. Expand any fictional listing to see details. No setup or payment is required.
+
+This snapshot of `main` (`68dae81`) and the November 20, 2026 release both report version 1.0.4. **The published v1.0.4 ZIP contains neither demo.** Use the checkout ZIP for the in-app demo in step 2.
 
 Market is a reference application. There is no hosted demo, included operator address, default account, payment service or wallet. The two paths below serve different purposes: local development lets you inspect the software; the optional Docker path starts your own Tor service. Nothing in CI deploys it.
 
-Version 1.0.4 is an unpublished source candidate for the Node 26 support already on main. Version 1.0.3 is the available release.
-
 ## 1. Obtain and check the source
 
-For a stable v1, download `Market-1.0.3-source.zip` and `SHA256SUMS` from [Releases](https://github.com/agammann/Market/releases). In PowerShell, run `Get-FileHash .\Market-1.0.3-source.zip -Algorithm SHA256` and compare it with the ZIP's line in `SHA256SUMS`. Extract the archive into a new folder and open a terminal in `Market-1.0.3`. The included `RELEASE.json` identifies the exact source and files. The archive includes no accounts, wallets, payment keys or built dependencies. The published 1.0.3 archive supports Node 24.19.0 or later within Node 24 and its Docker image uses Node 24. Node 26 support described for the current checkout below is not in that archive.
+For the latest stable release, download `Market-1.0.4-source.zip` and `SHA256SUMS` from [v1.0.4](https://github.com/agammann/Market/releases/tag/v1.0.4). In PowerShell, run `Get-FileHash .\Market-1.0.4-source.zip -Algorithm SHA256` and compare it with the ZIP’s line in `SHA256SUMS`. Stop if they differ. Extract the archive into a new folder and open a terminal in `Market-1.0.4`. The included `RELEASE.json` identifies source commit `8df20650f56d85ed830b3179983265619dca0785` and lists the file hashes. The checkout ZIP has no release manifest and uses a different checksum.
 
-Alternatively, clone the repository for development with the commands below. Local development uses Node.js 24.19.0 or later within Node 24, or Node 26.13.1 or later within Node 26. CI tests both majors on Linux and Windows; other major versions are not supported. Use the pinned pnpm version used by the Dockerfile and CI:
+For development, clone the repository or use an extracted ZIP. Both snapshots support Node.js 24.19.0 or later within Node 24, or Node 26.13.1 or later within Node 26. CI tests both majors on Linux and Windows. Docker uses Node 26. For either ZIP, open the folder containing `package.json` and start at `node --version`.
 
 ```powershell
 git clone https://github.com/agammann/Market.git
@@ -35,7 +35,7 @@ pnpm start
 
 Open **http://127.0.0.1:3100/**. The API serves the built frontend on the same loopback origin, so this path needs only one terminal.
 
-On a fresh build from this checkout, choose **Open offline demo** above the filters. Expand **Tidepool Atlas** and **Harbor Sketches** to compare a digital guide and a printed zine. Select **Close demo** to return to the empty marketplace. The fictional catalog is read-only and works offline once the page loads.
+On an empty storefront built from the demo checkout, choose **Open offline demo** above the filters. Expand **Tidepool Atlas** and **Harbor Sketches** to compare a digital guide and a printed zine. Select **Close demo** to return to the empty marketplace. The fictional catalog is read-only and works offline once the page loads.
 
 For frontend editing with hot reload, keep the API running on port 3100 and start Vite in a second terminal.
 

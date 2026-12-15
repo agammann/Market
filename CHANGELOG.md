@@ -2,9 +2,9 @@
 
 ## 1.0.4
 
-Unpublished source candidate. The November 19 dependency audit reported zero advisories.
+Published [v1.0.4](https://github.com/agammann/Market/releases/tag/v1.0.4) on November 20, 2026. The November 19 dependency audit reported zero advisories.
 
-- Prepare versioned source delivery for the Node 26 support and pinned Docker base already on main, retaining the supported Node 24 path.
+- Ship the Node 26 support and pinned Docker base already on main, retaining the supported Node 24 path.
 - Document the single-server local workflow after building, alongside the optional Vite hot-reload workflow.
 - Clarify the eligibility message for digital downloads.
 - Record the current local and container checks separately from historical payment integrations.
