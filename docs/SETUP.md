@@ -35,6 +35,8 @@ pnpm start
 
 Open **http://127.0.0.1:3100/**. The API serves the built frontend on the same loopback origin, so this path needs only one terminal.
 
+On a fresh build from this checkout, choose **Open offline demo** above the filters. Expand **Tidepool Atlas** and **Harbor Sketches** to compare a digital guide and a printed zine. Select **Close demo** to return to the empty marketplace. The fictional catalog is read-only and works offline once the page loads.
+
 For frontend editing with hot reload, keep the API running on port 3100 and start Vite in a second terminal.
 
 ```powershell

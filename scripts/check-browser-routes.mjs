@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -26,6 +27,32 @@ try {
   await page.goto(base, { waitUntil: "networkidle" });
   await page.getByRole("heading", { name: "Marketplace", exact: true }).waitFor();
   await page.getByRole("heading", { name: "No listings yet", exact: true }).waitFor();
+  const openDemo = page.getByRole("button", { name: "Open offline demo" });
+  const demo = page.getByRole("dialog", { name: /Offline demo/ });
+  const requests = [];
+  const recordRequest = (request) => requests.push(request.method());
+  page.on("request", recordRequest);
+  await page.context().setOffline(true);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    assert.equal(await page.getByText(/Tidepool Atlas/).count(), 0);
+    await openDemo.click();
+    await demo.getByText(/fictional/).waitFor();
+    assert.equal(await demo.locator("a, form, input").count(), 0);
+    assert.equal(await demo.getByRole("button").count(), 1);
+    await demo.getByText(/Tidepool Atlas/).click();
+    await demo.getByText(/4 MB PDF/).waitFor();
+    assert.ok(await demo.evaluate((node) => node.scrollWidth <= node.clientWidth));
+    if (width === 1280) await page.keyboard.press("Escape");
+    else await demo.getByRole("button", { name: "Close demo" }).click();
+    await demo.waitFor({ state: "detached" });
+    assert.ok(await openDemo.evaluate((node) => document.activeElement === node));
+    await page.getByText("0 listings", { exact: true }).waitFor();
+  }
+  await page.context().setOffline(false);
+  page.off("request", recordRequest);
+  assert.deepEqual(requests, []);
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByRole("link", { name: "Privacy and payments", exact: true }).click();
   await page.waitForURL("**/privacy");
   await page.getByRole("heading", { name: "Privacy and payments", exact: true }).waitFor();

@@ -6,6 +6,8 @@ Market is a reference implementation of a marketplace for multiple sellers of ph
 
 ## Browse offline without payment
 
+A fresh installation starts with **0 listings**. In a build from this checkout, select **Open offline demo** above the filters. Explore the fictional books and zines, then choose **Close demo** or press Escape. The read-only demo uses data bundled with the interface. Opening and browsing it makes no requests and adds nothing to the marketplace.
+
 In this checkout, double-click [docs/catalog.html](docs/catalog.html) to open it in a browser. Expand **Tidepool Atlas** to check the download format, then compare it with the printed zine. Close the tab to finish. The fictional catalog runs entirely from one file, with no install, server, account, wallet, orders or payments.
 
 ![Market catalog preview](design/catalog-rendered.png)

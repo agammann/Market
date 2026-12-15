@@ -34,6 +34,70 @@ function FilterGroup({ title, options, value, onChange }) {
     </section>
   );
 }
+function DemoInvitation() {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="demo-invitation" aria-label="Offline demo">
+      <div>
+        <h2>Explore a fictional catalog</h2>
+        <p>Browse three sample listings without an account or payments.</p>
+      </div>
+      <button aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        Open offline demo
+      </button>
+      {open && <OfflineCatalog onClose={() => setOpen(false)} />}
+    </section>
+  );
+}
+
+function OfflineCatalog({ onClose }) {
+  const dialog = useRef(null);
+  useEffect(() => {
+    dialog.current.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={dialog}
+      className="offline-catalog"
+      aria-labelledby="demo-title"
+      aria-describedby="demo-description"
+      onClose={onClose}
+    >
+      <h2 id="demo-title">Offline demo · Books and zines</h2>
+      <p id="demo-description">
+        These listings, sellers and prices are fictional. This read-only catalog
+        takes no orders or payments. Open a title to see details.
+      </p>
+      <details>
+        <summary>
+          <strong>Tidepool Atlas · $6</strong>
+          <span>Low Tide Press · Digital guide</span>
+        </summary>
+        <p>A 24-page field guide to Pebble Bay in a 4 MB PDF.</p>
+      </details>
+      <details>
+        <summary>
+          <strong>Harbor Sketches · $12</strong>
+          <span>Blue Gull Studio · Printed zine</span>
+        </summary>
+        <p>
+          Twelve ink drawings on recycled paper, stitched by hand. 10 × 15 cm.
+        </p>
+      </details>
+      <details>
+        <summary>
+          <strong>Shoreline Journal · $3</strong>
+          <span>Low Tide Press · Digital templates</span>
+        </summary>
+        <p>
+          Six printable PDF sheets for recording tides, weather and wildlife.
+        </p>
+      </details>
+      <button onClick={() => dialog.current.close()}>Close demo</button>
+    </dialog>
+  );
+}
+
 export function Catalog() {
   const [params, setParams] = useSearchParams();
   const [data, setData] = useState(null);
@@ -107,6 +171,9 @@ export function Catalog() {
         </form>
       </div>
       <main className="catalog">
+        {!loading && !error && !query && data?.total === 0 && (
+          <DemoInvitation />
+        )}
         <aside className="sidebar" aria-label="Product filters">
           <FilterGroup
             title="Categories"
