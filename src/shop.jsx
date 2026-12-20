@@ -71,26 +71,31 @@ function OfflineCatalog({ onClose }) {
       <details>
         <summary>
           <strong>Tidepool Atlas · $6</strong>
-          <span>Low Tide Press · Digital guide</span>
+          <span>Low Tide Press · Digital download</span>
         </summary>
-        <p>A 24-page field guide to Pebble Bay in a 4 MB PDF.</p>
+        <p>
+          A 24-page illustrated field guide to the creatures of Pebble Bay.
+          The digital edition is a 4 MB PDF with a printable observation sheet.
+        </p>
       </details>
       <details>
         <summary>
           <strong>Harbor Sketches · $12</strong>
-          <span>Blue Gull Studio · Printed zine</span>
+          <span>Blue Gull Studio · Physical zine</span>
         </summary>
         <p>
-          Twelve ink drawings on recycled paper, stitched by hand. 10 × 15 cm.
+          A pocket collection of twelve ink drawings from the harbor.
+          Printed on recycled paper and stitched by hand, 10 × 15 cm.
         </p>
       </details>
       <details>
         <summary>
           <strong>Shoreline Journal · $3</strong>
-          <span>Low Tide Press · Digital templates</span>
+          <span>Low Tide Press · Digital download</span>
         </summary>
         <p>
-          Six printable PDF sheets for recording tides, weather and wildlife.
+          Six printable PDF templates for logging tides, weather and wildlife.
+          Includes A4 and US Letter sizes.
         </p>
       </details>
       <button onClick={() => dialog.current.close()}>Close demo</button>

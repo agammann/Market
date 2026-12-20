@@ -41,7 +41,11 @@ try {
     assert.equal(await demo.locator("a, form, input").count(), 0);
     assert.equal(await demo.getByRole("button").count(), 1);
     await demo.getByText(/Tidepool Atlas/).click();
-    await demo.getByText(/4 MB PDF/).waitFor();
+    await demo.getByText(/4 MB PDF with a printable observation sheet/).waitFor();
+    await demo.getByText(/Harbor Sketches/).click();
+    await demo.getByText(/stitched by hand, 10 × 15 cm/).waitFor();
+    await demo.getByText(/Shoreline Journal/).click();
+    await demo.getByText(/A4 and US Letter sizes/).waitFor();
     assert.ok(await demo.evaluate((node) => node.scrollWidth <= node.clientWidth));
     if (width === 1280) await page.keyboard.press("Escape");
     else await demo.getByRole("button", { name: "Close demo" }).click();
