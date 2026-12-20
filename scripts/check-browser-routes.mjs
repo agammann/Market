@@ -49,7 +49,8 @@ try {
     assert.ok(await demo.evaluate((node) => node.scrollWidth <= node.clientWidth));
     if (width === 1280) await page.keyboard.press("Escape");
     else await demo.getByRole("button", { name: "Close demo" }).click();
-    await demo.waitFor({ state: "detached" });
+    // Closing hides the dialog from role queries before React unmounts it.
+    await page.locator("dialog.offline-catalog").waitFor({ state: "detached" });
     assert.ok(await openDemo.evaluate((node) => document.activeElement === node));
     await page.getByText("0 listings", { exact: true }).waitFor();
   }
