@@ -2,7 +2,9 @@
 
 Market is a reference implementation of a marketplace for multiple sellers of physical goods and digital downloads. This repository shows how the application works and how to set up your own instance. Bitcoin and Monero are the supported payment assets.
 
-**There is no hosted demo or running service associated with this repository.** The screenshots are development previews. Cloning or browsing the repository does not start hosting anything.
+**[Explore the fictional catalog](https://project-demos.alx21.chatgpt.site/market/)** · [Demo source](https://github.com/agammann/Market/blob/main/docs/try-it.html)
+
+This standalone catalog has no checkout, payments or live sellers. The screenshots show development previews of the full application.
 
 ## Browse offline without payment
 

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Market · Books &amp; zines</title>
+<style>
+:root {
+  --teal: #173f3f;
+  --green: #1c7051;
+  --muted: #536568;
+  --line: #d6e0de;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: #162e31; background: #f3f6f5; font: 16px/1.5 Arial, Helvetica, sans-serif }
+header { color: white; background: var(--teal) }
+nav, main { width: min(1100px, 92%); margin: auto }
+nav, .row, .filters, .listing, .pair, footer { display: flex; align-items: center; gap: 14px }
+nav { min-height: 76px }
+nav strong { font-size: 28px; letter-spacing: -1px }
+nav a { margin-left: auto; color: white }
+nav span { border-left: 1px solid #628080; padding-left: 16px; color: #d8e8e4 }
+a { color: var(--green); text-underline-offset: 4px }
+h1, h2, p { margin: 0 }
+h1 { font-size: 40px; letter-spacing: -1.6px; line-height: 1.15 }
+h2 { font: bold 30px/1.1 Georgia, serif; letter-spacing: -.8px }
+button { font: inherit; color: inherit; background: white; cursor: pointer; border: 1px solid #b4c5c0; border-radius: 5px; min-height: 44px }
+button:hover { background: #f1f8f5; border-color: var(--green) }
+:focus-visible { outline: 3px solid #3174ea; outline-offset: 3px }
+nav a:focus-visible { outline-color: #ffc984 }
+.row, footer { justify-content: space-between }
+.intro { margin: 38px 0 26px }
+.intro p { margin-top: 10px; color: var(--muted) }
+#reset { padding: 0 20px; font-weight: bold }
+.browse { display: grid; grid-template-columns: 37% 1fr; gap: 24px; align-items: start }
+.filters { gap: 8px; margin-bottom: 16px }
+.filters button { padding: 0 18px; font-weight: bold }
+.filters [aria-pressed=true] { background: var(--green); border-color: var(--green); color: white }
+#list, article { background: white; border-radius: 10px; border: 1px solid var(--line) }
+.listing {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 18px;
+  text-align: left;
+  border-radius: 0;
+  position: relative;
+}
+.listing[hidden] { display: none }
+.listing:nth-child(1 of :not([hidden])) { border-top-left-radius: 9px; border-top-right-radius: 9px }
+.listing:nth-last-child(1 of :not([hidden])) { border-bottom-left-radius: 9px; border-bottom-right-radius: 9px }
+.listing:not([hidden]) ~ .listing { border-top: 1px solid var(--line) }
+.listing:focus-visible { z-index: 1 }
+.listing[aria-pressed=true] { background: #e4f2eb; box-shadow: inset 4px 0 var(--green) }
+.listing b { font-size: 18px; display: block; line-height: 1.2 }
+.listing strong { margin-left: auto; font-size: 20px }
+small, .label, footer, nav span { font-size: 14px }
+small { color: var(--muted); display: block; margin-top: 4px }
+.book {
+  flex: none;
+  width: 62px;
+  aspect-ratio: 2/3;
+  position: relative;
+  box-shadow: 1px 2px 0 #fff, 2px 3px 0 #bbc2bc, 4px 5px 8px #10201c24;
+}
+.book svg { width: 100%; height: 100%; display: block }
+.book::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#0002,transparent 2%,#0002 3%,#fff2 4%,transparent 6%);
+}
+article { padding: 28px }
+.preview { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: 30px }
+#art {
+  background: #f0eee6;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  min-height: 310px;
+  padding: 24px 0;
+}
+#art .book { width: 72%; transform: rotate(-5deg); box-shadow: 1px 1px #fff, 2px 3px #bbb7a7, 3px 4px #fff, 5px 7px 5px #213b3426, 10px 16px 19px #213b3426 }
+#format { color: var(--green); font-weight: bold; margin-bottom: 10px }
+#seller { color: var(--muted); margin-top: 6px }
+#price { display: block; font-size: 27px; margin: 12px 0 }
+#description { line-height: 1.55 }
+.compare { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 20px }
+.pair { flex-wrap: wrap; gap: 8px }
+.pair span { color: var(--muted); font-weight: bold }
+.pair button { padding: 0 12px; font-size: 14px }
+.pair [aria-pressed=true] { border-color: var(--green); color: #115c44; background: #eaf6f0; box-shadow: inset 0 0 0 1px var(--green) }
+#delta { margin-top: 14px; font-weight: bold; color: var(--teal) }
+footer { padding: 24px 0; color: var(--muted); flex-wrap: wrap }
+@media(max-width: 1020px) {
+  .browse { gap: 16px; grid-template-columns: 38% 1fr }
+  .listing { padding: 14px 12px; gap: 10px }
+  .listing b { font-size: 16px }
+  .book { width: 46px }
+  article { padding: 20px }
+  .preview { gap: 18px }
+  .filters button { padding: 0 12px }
+  #art { min-height: 250px }
+}
+@media(max-width: 800px) {
+  nav, main { width: min(92%, 570px) }
+  nav { min-height: 60px; gap: 10px }
+  nav strong { font-size: 24px }
+  nav span { padding-left: 10px }
+  .intro { margin: 18px 0 14px }
+  .intro p { margin-top: 6px; line-height: 1.35 }
+  h1 { font-size: 30px }
+  #reset { padding: 0 12px }
+  .browse { display: block }
+  .filters { margin-bottom: 10px }
+  .filters button { flex: 1; padding: 0 6px }
+  .listing { padding: 9px 14px; gap: 12px }
+  .listing small { margin-top: 2px; line-height: 1.25 }
+  .book { width: 34px }
+  article { margin-top: 12px; padding: 15px }
+  .preview { grid-template-columns: 34% 1fr; gap: 12px }
+  .info { display: contents }
+  #art { min-height: 0; padding: 14px 0 }
+  h2 { font-size: 23px }
+  #format, #seller { font-size: 14px; margin: 2px 0 }
+  #price { font-size: 21px; margin: 3px 0 0 }
+  #description { grid-column: span 2; line-height: 1.35 }
+  .compare { margin-top: 14px; padding-top: 12px; display: flex; flex-direction: column }
+  #delta { order: -1; margin: 0 0 10px; line-height: 1.35 }
+  .pair span { width: 100% }
+  .pair button { flex: 1; padding: 3px 6px }
+  footer { padding: 16px 0 }
+}
+@media(max-width: 370px) {
+  nav span { display: none }
+  h1 { font-size: 26px }
+  .listing { gap: 8px; padding: 9px }
+  .filters button { font-size: 14px }
+}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <svg width="26" height="27" aria-hidden="true"><rect x="1" y="1" width="24" height="25" stroke="white" fill="none" stroke-width="2"/></svg>
+    <strong>Market</strong><span>Offline catalog</span>
+    <a href="https://github.com/agammann/Market">GitHub</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <div class="row"><h1>Books &amp; zines</h1><button id="reset">Reset</button></div>
+    <p>All listings, sellers and prices are fictional. This catalog takes no orders or payments.</p>
+  </div>
+  <div class="browse">
+    <div>
+      <div class="filters" role="group" aria-label="Filter listings by format">
+        <button>All</button><button>PDF</button><button>Printed</button>
+      </div>
+      <div id="list" role="group" aria-label="Preview a listing"></div>
+    </div>
+    <article aria-labelledby="title">
+      <div class="preview" aria-live="polite" aria-atomic="true">
+        <div id="art"></div>
+        <div class="info">
+          <div>
+            <p class="label" id="format"></p>
+            <h2 id="title"></h2>
+            <p id="seller"></p>
+            <strong id="price"></strong>
+          </div>
+          <p id="description"></p>
+        </div>
+      </div>
+      <div class="compare">
+        <div class="pair" role="group" aria-label="Compare with another catalog title">
+          <span>Compare with</span>
+          <button></button><button></button>
+        </div>
+        <p id="delta" aria-live="polite"></p>
+      </div>
+    </article>
+  </div>
+  <footer>
+    <span>Local preview only. Cover illustrations are for this sample.</span>
+    <a href="https://github.com/agammann/Market/blob/73c24da3ff06ed0908b13ad61c50401d7abfff2c/docs/catalog.html#L24-L44">Original catalog</a>
+  </footer>
+</main>
+
+<!-- Original cover studies for the fictional listings. -->
+<template id="covers">
+  <svg viewBox="0 0 180 270" xmlns="http://www.w3.org/2000/svg">
+    <rect width="180" height="270" fill="#09505a"/>
+    <g fill="#fff1c6" text-anchor="middle" font-family="Georgia,serif">
+      <text x="90" y="45" font-size="34">Tidepool</text>
+      <text x="90" y="79" font-size="38" font-style="italic">Atlas</text>
+    </g>
+    <path fill="#27827b" d="M0 190Q92 91 180 114V270H0Z"/>
+    <path fill="#83c3ac" d="M0 218Q69 143 180 174V270H0Z"/>
+    <path fill="#ffe6ae" d="M0 240Q81 171 180 216V270H0Z"/>
+    <g fill="none" stroke="#163f42" stroke-width="4">
+      <path d="M6 238Q48 224 25 156T24 96M152 254Q126 209 164 169T168 95"/>
+    </g>
+    <path fill="#163f42" d="M26 157Q3 150 6 129Q26 136 26 157M23 139Q19 112 44 102Q45 128 23 139M32 198Q42 169 52 168Q58 183 32 198M158 175Q136 160 140 132Q163 153 158 175M144 214Q147 182 180 183Q179 205 144 214"/>
+    <g transform="rotate(13 92 162)">
+      <path d="M91 107Q98 155 148 136Q114 161 136 201Q95 177 62 214Q73 170 34 156Q86 167 91 107Z" fill="#ed7346" stroke="#ed7346" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M91 110L92 163L144 138M92 163L133 198M92 163L63 211M92 163L37 156" fill="none" stroke="#ffe4a5" stroke-linecap="round" stroke-width="4" stroke-dasharray="1 8"/>
+    </g>
+    <text x="90" y="254" font-size="10" font-family="Arial" letter-spacing="2" text-anchor="middle" fill="#143e45">LOW TIDE PRESS</text>
+  </svg>
+  <svg viewBox="0 0 180 270" xmlns="http://www.w3.org/2000/svg">
+    <rect width="180" height="270" fill="#f5dfac"/>
+    <g font-family="Georgia,serif" fill="#283a51" text-anchor="middle">
+      <text x="90" y="46" font-size="39">Harbor</text>
+      <text x="90" y="76" font-size="31" font-style="italic">Sketches</text>
+    </g>
+    <circle cx="115" cy="146" r="54" fill="#e46842"/>
+    <path d="M0 158L43 181L109 204L180 192V270H0Z" fill="#253851"/>
+    <path d="M63 195L69 120H88L97 202Z" stroke="#253851" stroke-width="3" fill="#fff1cc"/>
+    <path fill="#253851" d="M58 124h41v6H58zm7-19 14-14 14 14zm3 3h22v15H68zm2 40h20l1 10H69Zm6-14h5v8h-5zm0 36h6v20h-6z"/>
+    <path stroke="#253851" fill="none" stroke-width="2.5" d="M108 122q12 0 15 6 2-9 14-11m-14 32q7-2 10 4 4-7 11-6"/>
+    <path stroke="#ffe8ba" fill="none" stroke-width="2" d="M10 202h42m7 0h15m47 4h50M36 210h70m-88 6h36m12 8h78m-58-8h71m7 0h22"/>
+    <path stroke="#9b4828" stroke-width="2" stroke-dasharray="9 5" d="M7 0V270"/>
+    <text x="90" y="254" font-size="10" font-family="Arial" letter-spacing="2" text-anchor="middle" fill="#ffe8ba">BLUE GULL STUDIO</text>
+  </svg>
+  <svg viewBox="0 0 180 270" xmlns="http://www.w3.org/2000/svg">
+    <rect width="180" height="270" fill="#b9d6df"/>
+    <circle cx="91" cy="138" r="42" fill="#fbebbc"/>
+    <g fill="#193c5e" text-anchor="middle" font-family="Georgia,serif">
+      <text x="90" y="44" font-size="34">Shoreline</text>
+      <text x="90" y="76" font-size="34" font-style="italic">Journal</text>
+    </g>
+    <path fill="#5289a7" d="M0 141q26-25 52 0t52 0t52 0l24 5v124H0Z"/>
+    <path fill="#33678d" d="M0 174q28 17 55-1t50 0t54 0l21-7v104H0Z"/>
+    <path fill="#193c5e" d="M0 194q28-16 64 1t65 0t51 0v75H0Z"/>
+    <path fill="none" stroke="#fbebbc" stroke-width="2" d="M0 209q28-16 64 1t65 0t51 0M0 223q28-16 64 1t65 0t51 0"/>
+    <path d="M77 119q10-2 14 4 6-9 15-7m-53-15q6 0 9 4 3-6 10-6" fill="none" stroke="#193c5e" stroke-width="3"/>
+    <text x="90" y="254" font-size="10" font-family="Arial" letter-spacing="2" text-anchor="middle" fill="#fbebbc">LOW TIDE PRESS</text>
+  </svg>
+</template>
+<script>
+"use strict";
+// Listing facts and descriptions from docs/catalog.html. Prices in cents.
+const catalog = [
+  { title: "Tidepool Atlas", seller: "Low Tide Press", price: 600, format: "PDF",
+    description: "A 24-page illustrated field guide to the creatures of Pebble Bay. The digital edition is a 4 MB PDF with a printable observation sheet." },
+  { title: "Harbor Sketches", seller: "Blue Gull Studio", price: 1200, format: "Printed",
+    description: "A pocket collection of twelve ink drawings from the harbor. Printed on recycled paper and stitched by hand, 10 × 15 cm." },
+  { title: "Shoreline Journal", seller: "Low Tide Press", price: 300, format: "PDF",
+    description: "Six printable PDF templates for logging tides, weather and wildlife. Includes A4 and US Letter sizes." }
+];
+const money = cents => "$" + cents / 100;
+const el = id => document.getElementById(id);
+const filters = [...document.querySelectorAll(".filters button")];
+const pair = [...document.querySelectorAll(".pair button")];
+let current, other;
+
+function cover(item) {
+  const wrapper = document.createElement("span");
+  wrapper.className = "book";
+  wrapper.setAttribute("aria-hidden", "true");
+  wrapper.append(el("covers").content.children[catalog.indexOf(item)].cloneNode(true));
+  return wrapper;
+}
+
+const rows = catalog.map(item => {
+  const row = document.createElement("button");
+  row.className = "listing";
+  const label = document.createElement("span");
+  const name = document.createElement("b");
+  name.textContent = item.title;
+  const info = document.createElement("small");
+  info.textContent = item.seller + " · " + (item.format === "PDF" ? "PDF" : "Hand-stitched zine");
+  label.append(name, info);
+  const price = document.createElement("strong");
+  price.textContent = money(item.price);
+  row.append(cover(item), label, price);
+  el("list").append(row);
+  row.onclick = () => select(item);
+  return row;
+});
+
+// The comparison can use any title, even when the list is filtered.
+function compare(item) {
+  other = item;
+  const alternatives = catalog.filter(book => book !== current);
+  pair.forEach((button, index) => {
+    const book = alternatives[index];
+    button.textContent = book.title + " · " + money(book.price);
+    button.setAttribute("aria-pressed", String(book === item));
+    button.onclick = () => compare(book);
+  });
+  const diff = current.price - item.price;
+  el("delta").textContent = current.title + " costs " + money(Math.abs(diff))
+    + (diff < 0 ? " less than " : " more than ") + item.title + ".";
+}
+
+function select(item) {
+  if (item === other) other = current;
+  current = item;
+  rows.forEach((row, index) => row.setAttribute("aria-pressed", String(catalog[index] === item)));
+  el("art").replaceChildren(cover(item));
+  el("title").textContent = item.title;
+  el("seller").textContent = item.seller;
+  el("price").textContent = money(item.price);
+  el("format").textContent = item.format === "PDF" ? "Digital download · PDF" : "Hand-stitched zine";
+  el("description").textContent = item.description;
+  compare(other);
+}
+
+function applyFilter(button) {
+  const filter = button.textContent;
+  filters.forEach(option => option.setAttribute("aria-pressed", String(button === option)));
+  const matches = item => filter === "All" || item.format === filter;
+  rows.forEach((row, index) => { row.hidden = !matches(catalog[index]); });
+  select(matches(current) ? current : catalog.find(matches));
+}
+filters.forEach(button => { button.onclick = () => applyFilter(button); });
+function reset() {
+  current = catalog[0];
+  other = catalog[1];
+  applyFilter(filters[0]);
+}
+el("reset").onclick = reset;
+reset();
+</script>
+</body>
+</html>
+<!--
+MIT License
+
+Copyright (c) 2026 agammann
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
