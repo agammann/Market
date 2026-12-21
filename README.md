@@ -6,9 +6,16 @@ Market is a reference implementation of a marketplace for multiple sellers of ph
 
 ## Browse offline without payment
 
+[Browse the sample catalog source](docs/catalog.html#L24-L44) or compare two of the listings here.
+
+| Fictional listing | Price | What the buyer receives |
+| --- | ---: | --- |
+| Tidepool Atlas | $6 | A 24-page PDF with a printable observation sheet |
+| Harbor Sketches | $12 | A hand-stitched printed zine |
+
 The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes both fictional demos. You can also use the [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip). **The published [v1.0.4](https://github.com/agammann/Market/releases/tag/v1.0.4) ZIP from November 20, 2026 contains neither demo.**
 
-After extracting the ZIP, double-click [docs/catalog.html](docs/catalog.html). Expand **Tidepool Atlas** to check the download format, then expand **Harbor Sketches** to compare it with the printed zine. The catalog runs from one file without installation, a server, an account or payment.
+After extracting the ZIP, double-click [docs/catalog.html](docs/catalog.html). The catalog runs from one file without installation, a server, an account or payment.
 
 [Build and start the app](#explore-and-test-locally) to try the in-app demo. A fresh installation shows **0 listings**. Select **Open offline demo** above the filters. Choose **Close demo** or press Escape to return. Browsing the read-only demo makes no requests and adds nothing to the marketplace.
 
