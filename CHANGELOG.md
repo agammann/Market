@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.7
+
+- Show “Payment status could not be verified.” when a payment refresh fails, including when the invoice ID differs or the provider is unavailable. The API still returns HTTP 503 without exposing provider details.
+
 ## 1.0.6
 
 - Reject a BTCPay response whose invoice ID differs from the one saved for the order. Even a settled response with the wrong ID cannot unlock fulfillment.

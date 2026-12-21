@@ -1,5 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import request from "supertest";
+import { createApp } from "../server/app.mjs";
 import { createPayments, validateConnections } from "../server/payments.mjs";
 import { amount, displayAmount } from "../server/money.mjs";
 const c = {
@@ -36,6 +41,7 @@ function fixture(overrides = {}, methodOverride = {}) {
     connections: [c],
     request: async (_c, route, body) => {
       calls.push({ route, body });
+      if (overrides instanceof Error) throw overrides;
       if (route.endsWith("/payment-methods"))
         return [
           {
@@ -182,3 +188,65 @@ test("Old invoices cannot be checked against a changed seller connection", async
     }),
   );
 });
+
+for (const [reason, response] of [
+  ["a mismatched settled invoice", { id: "Invoice54321", status: "Settled" }],
+  ["an unavailable provider", Error("Private fixture connection details")],
+]) {
+  test(`Payment refresh returns a neutral 503 for ${reason}`, async (t) => {
+    const dataDir = mkdtempSync(path.join(tmpdir(), "market-refresh-"));
+    const { payments, calls } = fixture(response);
+    const instance = createApp({
+      dataDir,
+      payments,
+      origins: ["http://market.test"],
+    });
+    t.after(() => {
+      instance.close();
+      rmSync(dataDir, { recursive: true, force: true });
+    });
+    const api = request(instance.app);
+    const post = (url) =>
+      api
+        .post(url)
+        .set("Host", "market.test")
+        .set("Origin", "http://market.test");
+    const buyer = await post("/api/register")
+      .send({ username: "fixture_buyer", password: "Fictional password 42!" })
+      .expect(200);
+    const { db } = instance;
+    db.exec(`
+      INSERT INTO users(id,username,password,created_at) VALUES('seller','fixture_seller','unused',0);
+      INSERT INTO listings(id,seller_id,title,description,kind,category,price,currency,stock,created_at,updated_at)
+        VALUES('book','seller','Book','Fixture','digital','Books & zines','100000','BTC',1,0,0);
+    `);
+    db.prepare(
+      `
+      INSERT INTO orders(id,buyer_id,seller_id,listing_id,title,kind,quantity,unit_price,shipping,total,currency,address,payment_address,payment_id,created_at,updated_at,request_key)
+        VALUES(?,?,'seller','book','Book','digital',1,'100000','0','100000','BTC','','',?,0,0,'fixture-request-key')
+    `,
+    ).run(order.id, buyer.body.user.id, order.payment_id);
+
+    const refresh = () =>
+      post("/api/orders/" + order.id + "/refresh")
+        .set("Cookie", buyer.headers["set-cookie"][0].split(";")[0])
+        .set("X-CSRF-Token", buyer.body.csrf);
+    for (let i = 0; i < 2; i++) {
+      await refresh().expect(503, {
+        error: "Payment status could not be verified.",
+      });
+      const saved = db
+        .prepare("SELECT status, payment_id FROM orders WHERE id=?")
+        .get(order.id);
+      assert.equal(saved.status, "awaiting_payment");
+      assert.equal(saved.payment_id, order.payment_id);
+    }
+    assert.deepEqual(
+      calls,
+      Array(2).fill({
+        route: "/api/v1/invoices/" + order.payment_id,
+        body: undefined,
+      }),
+    );
+  });
+}

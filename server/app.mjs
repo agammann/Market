@@ -772,10 +772,7 @@ export function createApp({
       const payment = await syncPayment(o.id);
       res.json({ payment });
     } catch {
-      fail(
-        503,
-        "BTCPay could not be reached. Payment status has not been changed.",
-      );
+      fail(503, "Payment status could not be verified.");
     }
   });
   app.get("/api/orders/:id", requireUser, (req, res) => {
