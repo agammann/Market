@@ -15,7 +15,9 @@ This standalone catalog has no checkout, payments or live sellers. The screensho
 | Tidepool Atlas | $6 | A 24-page PDF with a printable observation sheet |
 | Harbor Sketches | $12 | A hand-stitched printed zine |
 
-The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes the offline catalog and the in-app demo. The [v1.0.4 ZIP](https://github.com/agammann/Market/releases/tag/v1.0.4) from November 20, 2026 contains neither. For the hosted catalog’s filters and price comparison, open `docs/try-it.html` from the [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip).
+The [v1.0.6 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.6) includes the offline catalog, the in-app demo and [docs/try-it.html](docs/try-it.html) for filtering listings and comparing prices.
+
+The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes the offline catalog and in-app demo but lacks the invoice ID fix. The [v1.0.4 ZIP](https://github.com/agammann/Market/releases/tag/v1.0.4) from November 20, 2026 contains neither.
 
 After extracting the ZIP, double-click [docs/catalog.html](docs/catalog.html). The catalog runs from one file without installation, a server, an account or payment.
 
@@ -44,7 +46,9 @@ The application does not hold wallet keys, pool customer balances or provide esc
 
 ## Explore and test locally
 
-Download `Market-1.0.5-source.zip` and `SHA256SUMS` from [v1.0.5](https://github.com/agammann/Market/releases/tag/v1.0.5). Compare the ZIP’s SHA-256 with its line in `SHA256SUMS` before extracting it. Open a terminal in `Market-1.0.5`. The included `RELEASE.json` records the source commit, tree and file hashes. Release checksums do not apply to checkout ZIPs.
+For a release install, download `Market-1.0.6-source.zip` and `SHA256SUMS` from [v1.0.6](https://github.com/agammann/Market/releases/tag/v1.0.6). Compare the ZIP’s SHA-256 with its line in `SHA256SUMS` before extracting it. Open a terminal in `Market-1.0.6`. The included `RELEASE.json` records the source commit, tree and file hashes. Release checksums do not apply to checkout ZIPs.
+
+If you already have a clone or the extracted [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip), start in the directory containing `package.json`.
 
 Both the release and checkout support Node 24.19.0 or later within Node 24 and Node 26.13.1 or later within Node 26. The Docker image uses Node 26. CI tests both supported majors on Linux and Windows. Local development requires pnpm 11.25.0. Docker users do not need Node or pnpm installed on the host. Node 25 and other majors are not supported.
 

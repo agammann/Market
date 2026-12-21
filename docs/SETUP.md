@@ -1,16 +1,18 @@
 # Setup walkthrough
 
-The offline catalog and in-app demo are in the [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5). The [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip) also includes the interactive comparison in `docs/try-it.html`. The [v1.0.4 release](https://github.com/agammann/Market/releases/tag/v1.0.4) published on November 20, 2026 from commit `8df20650f56d85ed830b3179983265619dca0785` contains neither demo.
+Version 1.0.6 includes the offline catalog, the in-app demo and [docs/try-it.html](try-it.html) for filtering listings and comparing prices.
+
+The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes the offline catalog and in-app demo but lacks the invoice ID fix. The [v1.0.4 release](https://github.com/agammann/Market/releases/tag/v1.0.4) published on November 20, 2026 from commit `8df20650f56d85ed830b3179983265619dca0785` contains neither demo.
 
 The [hosted catalog](https://project-demos.alx21.chatgpt.site/market/) shows fictional listings only. To explore the full application, run it locally. The optional Docker setup starts your own Tor service. Market includes no operator address, default account, payment service or wallet. CI does not deploy it.
 
 ## 1. Obtain and check the source
 
-Download `Market-1.0.5-source.zip` and `SHA256SUMS` from [v1.0.5](https://github.com/agammann/Market/releases/tag/v1.0.5). In PowerShell, run `Get-FileHash .\Market-1.0.5-source.zip -Algorithm SHA256` and compare it with the ZIP’s line in `SHA256SUMS`. Stop if they differ. Extract the archive into a new folder and open a terminal in `Market-1.0.5`. The included `RELEASE.json` identifies the source commit, tree and file hashes. The checkout ZIP has no release manifest and uses a different checksum.
+For a release install, download `Market-1.0.6-source.zip` and `SHA256SUMS` from [v1.0.6](https://github.com/agammann/Market/releases/tag/v1.0.6). In PowerShell, run `Get-FileHash .\Market-1.0.6-source.zip -Algorithm SHA256` and compare it with the ZIP’s line in `SHA256SUMS`. Stop if they differ. Extract the archive into a new folder and open a terminal in `Market-1.0.6`. The included `RELEASE.json` identifies the source commit, tree and file hashes. The checkout ZIP has no release manifest and uses a different checksum.
 
 For the standalone demo, open [docs/catalog.html](catalog.html) directly in a browser after extraction. Expand **Tidepool Atlas** and **Harbor Sketches** to compare the 4 MB PDF with the printed zine. No installation, server, account or payment is required.
 
-For development, clone the repository or use an extracted ZIP. Both snapshots support Node.js 24.19.0 or later within Node 24, or Node 26.13.1 or later within Node 26. CI tests both majors on Linux and Windows. Docker uses Node 26. For either ZIP, open the folder containing `package.json` and start at `node --version`.
+For development, clone the repository or extract the [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip). Both snapshots support Node.js 24.19.0 or later within Node 24, or Node 26.13.1 or later within Node 26. CI tests both majors on Linux and Windows. Docker uses Node 26. For either ZIP, open the folder containing `package.json` and start at `node --version`.
 
 ```powershell
 git clone https://github.com/agammann/Market.git

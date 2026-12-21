@@ -1,5 +1,10 @@
 # Changes
 
+## 1.0.6
+
+- Reject a BTCPay response whose invoice ID differs from the one saved for the order. Even a settled response with the wrong ID cannot unlock fulfillment.
+- Include the interactive catalog in the source ZIP. Open `docs/try-it.html` offline to filter listings and compare prices.
+
 ## 1.0.5
 
 - Include both fictional demos from `main` in the source ZIP. Open `docs/catalog.html` offline or choose **Open offline demo** on the empty storefront after building and starting the app.
