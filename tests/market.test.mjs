@@ -199,13 +199,30 @@ test("Persistent marketplace: authorization, exact totals, inventory, invoices a
       quantity: 1,
       request_key: randomUUID(),
     }).expect(400);
-    const p = await send(buyer, "post", "/api/orders", {
+    const purchase = {
       listing_id: physical.body.id,
       quantity: 1,
       address: "Fictional recipient, 123 Example Street, Test Region",
       request_key: randomUUID(),
-    }).expect(201);
+    };
+    const p = await send(buyer, "post", "/api/orders", purchase).expect(201);
     const pId = p.body.id;
+    const replay = await send(buyer, "post", "/api/orders", {
+      ...purchase,
+      address: ` ${purchase.address} `,
+    }).expect(200);
+    assert.equal(replay.body.id, pId);
+    for (const change of [
+      { quantity: 2 },
+      { address: "Another fictional delivery address" },
+      { listing_id: id },
+    ]) {
+      await send(buyer, "post", "/api/orders", {
+        ...purchase,
+        ...change,
+      }).expect(409);
+    }
+    assert.equal(created, 2);
     const detail = await send(buyer, "get", "/api/orders/" + pId);
     assert.equal(detail.body.order.total, "0.100000000002");
     assert.equal(

@@ -680,6 +680,14 @@ export function createApp({
       requestKey,
     );
     if (previous) {
+      if (
+        previous.listing_id !== req.body.listing_id ||
+        previous.quantity !== req.body.quantity ||
+        (previous.kind === "physical" &&
+          privateData.open(previous.address, previous.id + ":address") !==
+            text(req.body.address, "Delivery address", 10, 2000))
+      )
+        fail(409, "This request key was already used for a different order.");
       res.json({ id: previous.id });
       return;
     }
