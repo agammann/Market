@@ -151,6 +151,7 @@ export function createPayments({
       !invoice ||
       typeof invoice.id !== "string" ||
       !/^[a-zA-Z0-9]{5,100}$/.test(invoice.id) ||
+      (o.payment_id && invoice.id !== o.payment_id) ||
       invoice.storeId !== c.storeId ||
       invoice.currency !== o.currency ||
       invoice.metadata?.orderId !== o.id ||
@@ -232,8 +233,7 @@ export function createPayments({
         (m) => m.paymentMethodId === `${o.currency}-CHAIN`,
       );
       if (!method) throw Error("Expected payment method is missing.");
-      const checkUrl = new URL(`/i/${encodeURIComponent(invoice.id)}`, c.url)
-        .href;
+      const expires = Number(invoice.expirationTime) * 1000;
       let status = "awaiting_payment";
       if (invoice.additionalStatus?.includes("Marked"))
         status = "payment_review";
@@ -246,7 +246,6 @@ export function createPayments({
         status === "payment_review" &&
         invoice.status === "Expired" &&
         Number(invoice.monitoringExpiration) * 1000 < Date.now() &&
-        methods.length > 0 &&
         methods.every(
           (m) =>
             Array.isArray(m.payments) &&
@@ -256,18 +255,15 @@ export function createPayments({
         )
       )
         status = "expired";
-      if (
-        status === "awaiting_payment" &&
-        Number(invoice.expirationTime) * 1000 < Date.now()
-      )
+      if (status === "awaiting_payment" && expires < Date.now())
         status = "payment_review";
       return {
         status,
         invoiceStatus: invoice.status,
-        destination: method?.destination || "",
-        due: method?.due || null,
-        expires: Number(invoice.expirationTime) * 1000,
-        checkoutUrl: checkUrl,
+        destination: method.destination || "",
+        due: method.due || null,
+        expires,
+        checkoutUrl: new URL(`/i/${encodeURIComponent(invoice.id)}`, c.url).href,
       };
     },
   };

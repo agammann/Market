@@ -144,8 +144,9 @@ test("Only settled invoices unlock delivery; manual marking remains review", asy
     "payment_review",
   );
 });
-test("Mismatched invoice asset, amount, store and order are rejected", async () => {
+test("Mismatched invoice ID, asset, amount, store and order are rejected", async () => {
   for (const override of [
+    { id: "Invoice54321", status: "Settled" },
     { currency: "XMR" },
     { amount: "0.002" },
     { storeId: "OtherStore123" },

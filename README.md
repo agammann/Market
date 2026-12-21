@@ -15,7 +15,7 @@ This standalone catalog has no checkout, payments or live sellers. The screensho
 | Tidepool Atlas | $6 | A 24-page PDF with a printable observation sheet |
 | Harbor Sketches | $12 | A hand-stitched printed zine |
 
-The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes both fictional demos. You can also use the [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip). **The published [v1.0.4](https://github.com/agammann/Market/releases/tag/v1.0.4) ZIP from November 20, 2026 contains neither demo.**
+The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes the offline catalog and the in-app demo. The [v1.0.4 ZIP](https://github.com/agammann/Market/releases/tag/v1.0.4) from November 20, 2026 contains neither. For the hosted catalog’s filters and price comparison, open `docs/try-it.html` from the [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip).
 
 After extracting the ZIP, double-click [docs/catalog.html](docs/catalog.html). The catalog runs from one file without installation, a server, an account or payment.
 

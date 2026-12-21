@@ -1,8 +1,8 @@
 # Setup walkthrough
 
-Both fictional demos are in the [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5). You can also use the [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip). The [v1.0.4 release](https://github.com/agammann/Market/releases/tag/v1.0.4) published on November 20, 2026 from commit `8df20650f56d85ed830b3179983265619dca0785` contains neither demo.
+The offline catalog and in-app demo are in the [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5). The [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip) also includes the interactive comparison in `docs/try-it.html`. The [v1.0.4 release](https://github.com/agammann/Market/releases/tag/v1.0.4) published on November 20, 2026 from commit `8df20650f56d85ed830b3179983265619dca0785` contains neither demo.
 
-Market is a reference application. There is no hosted demo, included operator address, default account, payment service or wallet. The two paths below serve different purposes: local development lets you inspect the software; the optional Docker path starts your own Tor service. Nothing in CI deploys it.
+The [hosted catalog](https://project-demos.alx21.chatgpt.site/market/) shows fictional listings only. To explore the full application, run it locally. The optional Docker setup starts your own Tor service. Market includes no operator address, default account, payment service or wallet. CI does not deploy it.
 
 ## 1. Obtain and check the source
 
