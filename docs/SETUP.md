@@ -1,6 +1,6 @@
 # Setup walkthrough
 
-Versions 1.0.6 and 1.0.7 include the offline catalog, the in-app demo and [docs/try-it.html](try-it.html) for filtering listings and comparing prices.
+Versions 1.0.6 through 1.0.8 include the offline catalog, the in-app demo and [docs/try-it.html](try-it.html) for filtering listings and comparing prices.
 
 The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes the offline catalog and in-app demo but lacks the invoice ID fix. The [v1.0.4 release](https://github.com/agammann/Market/releases/tag/v1.0.4) published on November 20, 2026 from commit `8df20650f56d85ed830b3179983265619dca0785` contains neither demo.
 
@@ -8,7 +8,7 @@ The [hosted catalog](https://project-demos.alx21.chatgpt.site/market/) shows fic
 
 ## 1. Obtain and check the source
 
-For a release install, find **v1.0.7** on [GitHub Releases](https://github.com/agammann/Market/releases) and download `Market-1.0.7-source.zip` and `SHA256SUMS` from that release. In PowerShell, run `Get-FileHash .\Market-1.0.7-source.zip -Algorithm SHA256` and compare it with the ZIP’s line in `SHA256SUMS`. Stop if they differ. Extract the archive into a new folder and open a terminal in `Market-1.0.7`. The included `RELEASE.json` identifies the source commit, tree and file hashes. The checkout ZIP has no release manifest and uses a different checksum.
+Download `Market-1.0.8-source.zip` and `SHA256SUMS` from [v1.0.8](https://github.com/agammann/Market/releases/tag/v1.0.8). In PowerShell, run `Get-FileHash .\Market-1.0.8-source.zip -Algorithm SHA256` and compare it with the ZIP’s line in `SHA256SUMS`. Stop if they differ. Extract the archive into a new folder and open a terminal in `Market-1.0.8`. The included `RELEASE.json` identifies the source commit, tree and file hashes. The checkout ZIP has no release manifest and uses a different checksum.
 
 For the standalone demo, open [docs/catalog.html](catalog.html) directly in a browser after extraction. Expand **Tidepool Atlas** and **Harbor Sketches** to compare the 4 MB PDF with the printed zine. No installation, server, account or payment is required.
 

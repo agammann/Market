@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.8
+
+- Return the original order ID for a matching retry. Reusing a request key with a different listing, quantity or trimmed delivery address for physical goods now returns HTTP 409 without creating another invoice.
+
 ## 1.0.7
 
 - Show “Payment status could not be verified.” when a payment refresh fails, including when the invoice ID differs or the provider is unavailable. The API still returns HTTP 503 without exposing provider details.
