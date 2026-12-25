@@ -124,7 +124,9 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/market-browser-tools" --no-save --no-package-lock --ignore-scripts playwright@1.63.0
           "$RUNNER_TEMP/market-browser-tools/node_modules/.bin/playwright" install --with-deps chromium
       - name: Exercise marketplace routes in Chromium
-        run: node scripts/check-browser-routes.mjs
+        run: |
+          node scripts/check-browser-routes.mjs
+          node scripts/check-catalog-browser.mjs
         env:
           MARKET_PLAYWRIGHT_DIR: ${{ runner.temp }}/market-browser-tools
   publish:

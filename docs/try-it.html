@@ -91,6 +91,9 @@ article { padding: 28px }
 .pair { flex-wrap: wrap; gap: 8px }
 .pair span { color: var(--muted); font-weight: bold }
 .pair button { padding: 0 12px; font-size: 14px }
+.pair button[hidden] { display: none }
+.compare-scope { display:flex; align-items:center; gap:8px; font-size:14px; margin-bottom:10px; color:var(--muted) }
+.compare-scope[hidden] { display:none }
 .pair [aria-pressed=true] { border-color: var(--green); color: #115c44; background: #eaf6f0; box-shadow: inset 0 0 0 1px var(--green) }
 .cart { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px }
 .cart button { padding: 0 12px; margin: 4px }
@@ -178,12 +181,13 @@ footer { padding: 24px 0; color: var(--muted); flex-wrap: wrap }
         </div>
       </div>
       <div class="compare">
+        <label class="compare-scope" hidden><input id="cross-format" type="checkbox"> Include other formats in comparison</label>
         <div class="pair" role="group" aria-label="Compare with another catalog title">
-          <span>Compare with any catalog title</span>
+          <span id="compare-label">Compare within current filter</span>
           <button></button><button></button>
         </div>
         <p id="delta" aria-live="polite"></p>
-        <small>Format filters affect the listing list only; comparison includes every other catalog title.</small>
+        <small id="compare-note">Comparisons follow the selected product filter by default.</small>
       </div>
       <section class="cart" aria-labelledby="cart-title">
         <h3 id="cart-title">Practice cart</h3>
@@ -265,7 +269,7 @@ const money = cents => "$" + cents / 100;
 const el = id => document.getElementById(id);
 const filters = [...document.querySelectorAll(".filters button")];
 const pair = [...document.querySelectorAll(".pair button")];
-let current, other;
+let current, other, filter = "All";
 const cart = new Map();
 function renderCart() {
   const list = el("cart-list");
@@ -311,20 +315,31 @@ const rows = catalog.map(item => {
   return row;
 });
 
-// The comparison can use any title, even when the list is filtered.
+function matches(item) { return filter === "All" || item.format === filter; }
 function compare(item) {
-  other = item;
-  const alternatives = catalog.filter(book => book !== current);
+  const cross = filter !== "All" && el("cross-format").checked;
+  const alternatives = catalog.filter(book => book !== current && (cross || matches(book)));
+  other = alternatives.includes(item) ? item : alternatives[0];
+  el("compare-label").textContent = cross ? "Compare across formats" : filter === "All" ? "Compare within all listings" : "Compare within " + filter + " listings";
+  el("compare-note").textContent = cross ? "Comparison includes other formats; the listing filter remains active." : "Comparisons follow the selected product filter.";
   pair.forEach((button, index) => {
     const book = alternatives[index];
-    button.textContent = book.title + " · " + money(book.price);
-    button.setAttribute("aria-pressed", String(book === item));
-    button.onclick = () => compare(book);
+    button.hidden = !book;
+    button.disabled = !book;
+    button.textContent = book ? book.title + " · " + money(book.price) : "";
+    button.setAttribute("aria-pressed", String(!!book && book === other));
+    button.onclick = book ? () => compare(book) : null;
   });
-  const diff = current.price - item.price;
-  el("delta").textContent = current.title + " costs " + money(Math.abs(diff))
-    + (diff < 0 ? " less than " : " more than ") + item.title + ".";
+  if (!other) {
+    el("delta").textContent = "No other listings match this filter. Include other formats to compare.";
+    return;
+  }
+  const diff = current.price - other.price;
+  el("delta").textContent = diff === 0 ? current.title + " and " + other.title + " cost the same." :
+    current.title + " costs " + money(Math.abs(diff))
+    + (diff < 0 ? " less than " : " more than ") + other.title + ".";
 }
+el("cross-format").onchange = () => compare(other);
 
 function select(item) {
   if (item === other) other = current;
@@ -340,9 +355,10 @@ function select(item) {
 }
 
 function applyFilter(button) {
-  const filter = button.textContent;
+  filter = button.textContent;
   filters.forEach(option => option.setAttribute("aria-pressed", String(button === option)));
-  const matches = item => filter === "All" || item.format === filter;
+  el("cross-format").checked = false;
+  el("cross-format").parentElement.hidden = filter === "All";
   rows.forEach((row, index) => { row.hidden = !matches(catalog[index]); });
   select(matches(current) ? current : catalog.find(matches));
 }

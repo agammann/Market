@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+const toolsDir=process.env.MARKET_PLAYWRIGHT_DIR;
+if(!toolsDir)throw new Error('MARKET_PLAYWRIGHT_DIR is required');
+const require=createRequire(path.join(toolsDir,'package.json'));
+const {chromium}=require('playwright');
+const executablePath=process.env.DEMO_CHROMIUM;
+const browser=await chromium.launch({headless:true,...(executablePath ? {executablePath,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']} : {})});
+try{
+  for(const width of [1280,320]){
+    const page=await browser.newPage({viewport:{width,height:844}});
+    const errors=[],external=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    page.on('request',request=>{if(/^https?:/.test(request.url()))external.push(request.url());});
+    await page.goto(new URL('../docs/try-it.html',import.meta.url).href);
+    const listings=()=>page.locator('.listing:not([hidden])').count();
+    const pairs=()=>page.locator('.pair button:not([hidden])').allTextContents();
+    const cross=page.getByLabel('Include other formats in comparison');
+    assert.equal(await listings(),3);
+    assert.equal((await pairs()).length,2);
+    await page.getByRole('button',{name:'PDF',exact:true}).click();
+    assert.equal(await listings(),2);
+    assert.deepEqual(await pairs(),['Shoreline Journal · $3']);
+    assert.match(await page.locator('#delta').textContent(),/Tidepool Atlas costs \$3 more than Shoreline Journal/);
+    await cross.check();
+    assert.equal(await listings(),2);
+    assert.ok((await pairs()).includes('Harbor Sketches · $12'));
+    await page.locator('.pair').getByRole('button',{name:'Harbor Sketches · $12'}).click();
+    assert.match(await page.locator('#delta').textContent(),/\$6 less than Harbor Sketches/);
+    await cross.uncheck();
+    assert.deepEqual(await pairs(),['Shoreline Journal · $3']);
+    assert.match(await page.locator('#delta').textContent(),/Shoreline Journal/);
+    await page.getByRole('button',{name:'Printed',exact:true}).click();
+    assert.equal(await listings(),1);
+    assert.deepEqual(await pairs(),[]);
+    assert.match(await page.locator('#delta').textContent(),/No other listings match/);
+    await cross.check();
+    assert.equal((await pairs()).length,2);
+    await page.getByRole('button',{name:'Add selected title'}).click();
+    assert.match(await page.locator('#cart-total').textContent(),/1 item.*\$12/);
+    await page.getByRole('button',{name:'PDF',exact:true}).click();
+    assert.equal(await cross.isChecked(),false);
+    assert.equal((await pairs()).length,1);
+    assert.match(await page.locator('#cart-total').textContent(),/1 item.*\$12/);
+    await page.getByRole('button',{name:'Reset',exact:true}).click();
+    assert.equal(await listings(),3);
+    assert.equal((await pairs()).length,2);
+    assert.match(await page.locator('#cart-total').textContent(),/0 items.*\$0/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+    await page.close();
+    console.log('Filtered catalog exercise passed:',width+'px');
+  }
+}finally{await browser.close();}
