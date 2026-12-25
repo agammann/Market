@@ -92,6 +92,9 @@ article { padding: 28px }
 .pair span { color: var(--muted); font-weight: bold }
 .pair button { padding: 0 12px; font-size: 14px }
 .pair [aria-pressed=true] { border-color: var(--green); color: #115c44; background: #eaf6f0; box-shadow: inset 0 0 0 1px var(--green) }
+.cart { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px }
+.cart button { padding: 0 12px; margin: 4px }
+.cart li { margin: 8px 0 }
 #delta { margin-top: 14px; font-weight: bold; color: var(--teal) }
 footer { padding: 24px 0; color: var(--muted); flex-wrap: wrap }
 @media(max-width: 1020px) {
@@ -176,11 +179,18 @@ footer { padding: 24px 0; color: var(--muted); flex-wrap: wrap }
       </div>
       <div class="compare">
         <div class="pair" role="group" aria-label="Compare with another catalog title">
-          <span>Compare with</span>
+          <span>Compare with any catalog title</span>
           <button></button><button></button>
         </div>
         <p id="delta" aria-live="polite"></p>
+        <small>Format filters affect the listing list only; comparison includes every other catalog title.</small>
       </div>
+      <section class="cart" aria-labelledby="cart-title">
+        <h3 id="cart-title">Practice cart</h3>
+        <p>Fictional products only. Nothing is ordered, paid for or sent.</p>
+        <button id="add-cart" type="button">Add selected title</button><button id="clear-cart" type="button">Clear cart</button>
+        <ul id="cart-list"></ul><p id="cart-total" aria-live="polite"></p>
+      </section>
     </article>
   </div>
   <footer>
@@ -256,6 +266,25 @@ const el = id => document.getElementById(id);
 const filters = [...document.querySelectorAll(".filters button")];
 const pair = [...document.querySelectorAll(".pair button")];
 let current, other;
+const cart = new Map();
+function renderCart() {
+  const list = el("cart-list");
+  list.replaceChildren();
+  let total = 0, count = 0;
+  for (const [item, quantity] of cart) {
+    total += item.price * quantity; count += quantity;
+    const row = document.createElement("li");
+    row.textContent = `${item.title} × ${quantity} · ${money(item.price * quantity)}`;
+    const remove = document.createElement("button");
+    remove.textContent = "Remove one " + item.title;
+    remove.onclick = () => { if (quantity === 1) cart.delete(item); else cart.set(item, quantity - 1); renderCart(); };
+    row.append(remove); list.append(row);
+  }
+  el("cart-total").textContent = `${count} ${count === 1 ? "item" : "items"} · Practice total ${money(total)}`;
+  el("clear-cart").disabled = !cart.size;
+}
+el("add-cart").onclick = () => { cart.set(current, (cart.get(current) || 0) + 1); renderCart(); };
+el("clear-cart").onclick = () => { cart.clear(); renderCart(); };
 
 function cover(item) {
   const wrapper = document.createElement("span");
@@ -322,6 +351,7 @@ function reset() {
   current = catalog[0];
   other = catalog[1];
   applyFilter(filters[0]);
+  cart.clear(); renderCart();
 }
 el("reset").onclick = reset;
 reset();
