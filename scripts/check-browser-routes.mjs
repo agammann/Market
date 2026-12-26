@@ -73,6 +73,34 @@ try {
   await page.getByRole("link", { name: "Browse the marketplace", exact: true }).click();
   await page.waitForURL(base + "/");
   await page.getByRole("heading", { name: "Marketplace", exact: true }).waitFor();
+  // A filtered page can be empty while earlier pages still have matches.
+  instance.db.exec(`
+    INSERT INTO users(id,username,password,created_at) VALUES ('press','Paper Press','',1);
+    INSERT INTO listings(id,seller_id,title,description,kind,category,price,currency,stock,status,created_at,updated_at)
+    VALUES ('atlas','press','Tidepool Atlas','Guide','digital','Books & zines','100','BTC',1,'active',1,1);
+  `);
+  const filtered = base + "/?q=Atlas&kind=digital&sort=oldest";
+  const previous = page.getByRole("button", { name: "Previous" });
+  const next = page.getByRole("button", { name: "Next" });
+  const atlas = page.getByRole("link", { name: "Tidepool Atlas" });
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(filtered + "&page=1", { waitUntil: "networkidle" });
+    assert.equal(await page.getByText("No matching listings").count(), 0);
+    assert.ok(await page.getByText("1 listing", { exact: true }).isVisible());
+    assert.ok(await previous.isEnabled());
+    assert.ok(await next.isDisabled());
+    await previous.click();
+    await atlas.waitFor();
+    assert.equal(page.url(), filtered + "&page=0");
+    assert.ok(await previous.isDisabled());
+    await page.goBack();
+    await page.getByText("Page 2", { exact: true }).waitFor();
+    assert.equal(page.url(), filtered + "&page=1");
+    await page.goForward();
+    await atlas.waitFor();
+    assert.equal(page.url(), filtered + "&page=0");
+  }
   if (errors.length) throw new Error("Browser errors: " + errors.join("; "));
   console.log("Browser route smoke passed with isolated synthetic data");
 } finally {
