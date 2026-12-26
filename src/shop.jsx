@@ -111,6 +111,8 @@ export function Catalog() {
   const [search, setSearch] = useState(params.get("q") || "");
   const [category, setCategory] = useState(params.get("category") || "");
   const query = params.toString();
+  const total = data?.total ?? 0;
+  const lastPage = Math.ceil(total / 24) - 1;
   const set = (key, value) => {
     const p = new URLSearchParams(params);
     if (value) p.set(key, value);
@@ -231,7 +233,9 @@ export function Catalog() {
             <div className="panel-heading">
               <h2>{params.get("category") || "All products"}</h2>
               <span>
-                {loading ? "Loading…" : `${data?.total || 0} listings`}
+                {loading
+                  ? "Loading…"
+                  : `${total} ${total === 1 ? "listing" : "listings"}`}
               </span>
             </div>
             {error ? (
@@ -242,8 +246,11 @@ export function Catalog() {
               <div className="empty">
                 <Busy />
               </div>
-            ) : data?.items.length ? (
+            ) : total > 0 ? (
               <>
+                {!data.items.length && (
+                  <div className="pad">No listings on this page.</div>
+                )}
                 {data.items.map((item) => (
                   <ProductRow item={item} key={item.id} />
                 ))}
@@ -251,14 +258,16 @@ export function Catalog() {
                   <button
                     className="secondary"
                     disabled={!data.page}
-                    onClick={() => set("page", String(data.page - 1))}
+                    onClick={() =>
+                      set("page", String(Math.min(data.page - 1, lastPage)))
+                    }
                   >
                     Previous
                   </button>
                   <span>Page {data.page + 1}</span>
                   <button
                     className="secondary"
-                    disabled={(data.page + 1) * 24 >= data.total}
+                    disabled={data.page >= lastPage}
                     onClick={() => set("page", String(data.page + 1))}
                   >
                     Next
