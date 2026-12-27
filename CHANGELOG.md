@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.9
+
+- Try a local cart and keep filters when a catalog page becomes unavailable.
+
 ## 1.0.8
 
 - Return the original order ID for a matching retry. Reusing a request key with a different listing, quantity or trimmed delivery address for physical goods now returns HTTP 409 without creating another invoice.

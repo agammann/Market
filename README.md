@@ -15,7 +15,7 @@ This standalone catalog has no checkout, payments or live sellers. The screensho
 | Tidepool Atlas | $6 | A 24-page PDF with a printable observation sheet |
 | Harbor Sketches | $12 | A hand-stitched printed zine |
 
-Version 1.0.8 includes the offline catalog, the in-app demo and [docs/try-it.html](docs/try-it.html) for filtering listings and comparing prices.
+Version 1.0.9 includes the offline catalog, the in-app demo and [docs/try-it.html](docs/try-it.html) for filtering listings and comparing prices.
 
 The [v1.0.5 source ZIP](https://github.com/agammann/Market/releases/tag/v1.0.5) includes the offline catalog and in-app demo but lacks the invoice ID fix. The [v1.0.4 ZIP](https://github.com/agammann/Market/releases/tag/v1.0.4) from November 20, 2026 contains neither.
 
@@ -46,7 +46,7 @@ The application does not hold wallet keys, pool customer balances or provide esc
 
 ## Explore and test locally
 
-Download `Market-1.0.8-source.zip` and `SHA256SUMS` from [v1.0.8](https://github.com/agammann/Market/releases/tag/v1.0.8). Compare the ZIP’s SHA-256 with its line in `SHA256SUMS` before extracting it. Open a terminal in `Market-1.0.8`. The included `RELEASE.json` records the source commit, tree and file hashes. Release checksums do not apply to checkout ZIPs.
+Download `Market-1.0.9-source.zip` and `SHA256SUMS` from [v1.0.9](https://github.com/agammann/Market/releases/tag/v1.0.9). Compare the ZIP’s SHA-256 with its line in `SHA256SUMS` before extracting it. Open a terminal in `Market-1.0.9`. The included `RELEASE.json` records the source commit, tree and file hashes. Release checksums do not apply to checkout ZIPs.
 
 If you already have a clone or the extracted [main checkout ZIP](https://github.com/agammann/Market/archive/refs/heads/main.zip), start in the directory containing `package.json`.
 
